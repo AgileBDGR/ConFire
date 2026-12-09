@@ -3,7 +3,7 @@
     <nav class="navbar">
       <div class="container">
         <div class="nav-brand">
-          <router-link to="/">Konferencijų sistema</router-link>
+          <router-link to="/">ConFire</router-link>
         </div>
         <div class="nav-menu">
           <router-link to="/conferences" class="nav-link">Konferencijos</router-link>
@@ -23,7 +23,7 @@
     </main>
     <footer class="footer">
       <div class="container">
-        <p>&copy; 2026 Konferencijų tvarkaraščio sistema</p>
+        <p>&copy; 2026 ConFire</p>
       </div>
     </footer>
   </div>
