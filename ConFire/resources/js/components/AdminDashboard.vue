@@ -19,9 +19,10 @@
       </router-link>
     </div>
 
-    <div class="stats" v-if="stats">
+    <div class="stats">
       <h2>Statistika</h2>
-      <div class="stats-grid">
+      <div v-if="statsLoading" class="loading">Kraunama...</div>
+      <div v-else-if="stats" class="stats-grid">
         <div class="stat-card">
           <div class="stat-value">{{ stats.conferences }}</div>
           <div class="stat-label">Konferencijos</div>
@@ -45,6 +46,7 @@ export default {
   data() {
     return {
       stats: null,
+      statsLoading: true,
     };
   },
   created() {
@@ -52,6 +54,7 @@ export default {
   },
   methods: {
     async loadStats() {
+      this.statsLoading = true;
       try {
         const [conferencesRes, roomsRes, presentationsRes] = await Promise.all([
           this.$axios.get('/conferences'),
@@ -66,6 +69,8 @@ export default {
         };
       } catch (error) {
         console.error('Error loading stats:', error);
+      } finally {
+        this.statsLoading = false;
       }
     },
   },
@@ -142,5 +147,11 @@ h1 {
 .stat-label {
   color: #666;
   font-size: 1.1rem;
+}
+
+.loading {
+  text-align: center;
+  padding: 2rem;
+  color: #666;
 }
 </style>

@@ -103,7 +103,9 @@
       </div>
     </div>
 
-    <div v-if="presentations.length === 0" class="card">
+    <div v-if="isLoading" class="loading">Kraunama...</div>
+
+    <div v-else-if="presentations.length === 0" class="card">
       <p>Pranešimų nėra</p>
     </div>
 
@@ -165,6 +167,7 @@ export default {
       suggestedRooms: [],
       error: null,
       loading: false,
+      isLoading: true,
     };
   },
   created() {
@@ -190,12 +193,15 @@ export default {
       }
     },
     async loadPresentations() {
+      this.isLoading = true;
       try {
         const params = this.selectedConference ? { conference_id: this.selectedConference } : {};
         const response = await this.$axios.get('/presentations', { params });
         this.presentations = response.data;
       } catch (error) {
         console.error('Error loading presentations:', error);
+      } finally {
+        this.isLoading = false;
       }
     },
     openForm() {
@@ -420,5 +426,11 @@ table td {
 
 ul {
   margin: 0.5rem 0 0 1.5rem;
+}
+
+.loading {
+  text-align: center;
+  padding: 3rem;
+  color: #666;
 }
 </style>

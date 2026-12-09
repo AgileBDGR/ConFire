@@ -36,7 +36,9 @@
       </div>
     </div>
 
-    <div v-if="conferences.length === 0" class="card">
+    <div v-if="isLoading" class="loading">Kraunama...</div>
+
+    <div v-else-if="conferences.length === 0" class="card">
       <p>Konferencijų nėra</p>
     </div>
 
@@ -85,6 +87,7 @@ export default {
       },
       error: null,
       loading: false,
+      isLoading: true,
     };
   },
   created() {
@@ -92,11 +95,14 @@ export default {
   },
   methods: {
     async loadConferences() {
+      this.isLoading = true;
       try {
         const response = await this.$axios.get('/conferences');
         this.conferences = response.data;
       } catch (error) {
         console.error('Error loading conferences:', error);
+      } finally {
+        this.isLoading = false;
       }
     },
     editConference(conference) {
@@ -197,5 +203,11 @@ export default {
 .modal-content h2 {
   margin-bottom: 1.5rem;
   color: #2c3e50;
+}
+
+.loading {
+  text-align: center;
+  padding: 3rem;
+  color: #666;
 }
 </style>

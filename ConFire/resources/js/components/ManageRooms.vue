@@ -30,7 +30,9 @@
       </div>
     </div>
 
-    <div v-if="rooms.length === 0" class="card">
+    <div v-if="isLoading" class="loading">Kraunama...</div>
+
+    <div v-else-if="rooms.length === 0" class="card">
       <p>Auditorijų nėra</p>
     </div>
 
@@ -75,6 +77,7 @@ export default {
       },
       error: null,
       loading: false,
+      isLoading: true,
     };
   },
   created() {
@@ -82,11 +85,14 @@ export default {
   },
   methods: {
     async loadRooms() {
+      this.isLoading = true;
       try {
         const response = await this.$axios.get('/rooms');
         this.rooms = response.data;
       } catch (error) {
         console.error('Error loading rooms:', error);
+      } finally {
+        this.isLoading = false;
       }
     },
     editRoom(room) {
@@ -178,5 +184,11 @@ export default {
 .modal-content h2 {
   margin-bottom: 1.5rem;
   color: #2c3e50;
+}
+
+.loading {
+  text-align: center;
+  padding: 3rem;
+  color: #666;
 }
 </style>
