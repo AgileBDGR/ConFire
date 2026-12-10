@@ -27,21 +27,23 @@
           </div>
           <div class="form-group">
             <label for="organization">Organizacija</label>
-            <select
+            <input
+              type="text"
               id="organization"
-              v-model="form.organization_id"
+              v-model="form.organization_name"
               class="form-control"
+              list="organizations-list"
+              placeholder="Įveskite organizacijos pavadinimą"
               required
-            >
-              <option value="">Pasirinkite organizaciją</option>
+            />
+            <datalist id="organizations-list">
               <option
                 v-for="org in organizations"
                 :key="org.id"
-                :value="org.id"
-              >
-                {{ org.name }}
-              </option>
-            </select>
+                :value="org.name"
+              />
+            </datalist>
+            <small class="form-text">Galite pasirinkti esamą arba įvesti naują organizaciją</small>
           </div>
           <div class="form-group">
             <label for="role">Rolė</label>
@@ -96,7 +98,7 @@ export default {
       form: {
         name: '',
         email: '',
-        organization_id: '',
+        organization_name: '',
         role: 'guest',
         password: '',
         password_confirmation: '',
@@ -175,5 +177,12 @@ export default {
 .auth-link {
   text-align: center;
   margin-top: 1rem;
+}
+
+.form-text {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: #666;
 }
 </style>

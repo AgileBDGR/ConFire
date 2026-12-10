@@ -17,15 +17,21 @@ class AuthController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:8|confirmed',
-            'organization_id' => 'required|exists:organizations,id',
+            'organization_name' => 'required|string|max:255',
             'role' => 'required|in:admin,guest',
         ]);
+
+        // Find or create organization by name
+        $organization = \App\Models\Organization::firstOrCreate(
+            ['name' => $validated['organization_name']],
+            ['description' => 'Organization created during registration']
+        );
 
         $user = User::create([
             'name' => $validated['name'],
             'email' => $validated['email'],
             'password' => Hash::make($validated['password']),
-            'organization_id' => $validated['organization_id'],
+            'organization_id' => $organization->id,
             'role' => $validated['role'],
         ]);
 
