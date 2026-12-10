@@ -145,6 +145,8 @@ Sistema automatiškai sukuria dvi organizacijas su administratoriais ir pavyzdin
 - 2 auditorijos
 - Keli pranešimai
 
+**Pastaba:** Registruojantis galite įvesti bet kokią organizacijos pavadinimą. Sistema automatiškai sukurs naują organizaciją arba priskirs jus esamai, jei toks pavadinimas jau egzistuoja.
+
 ### Demonstravimo scenarijai
 
 #### 1. Sėkmingas pranešimo planavimas
@@ -243,7 +245,7 @@ Multitenancy izoliavimas testuojamas `MultitenancyIsolationTest` klasėje:
 
 ## Automatiniai testai
 
-Projektas turi **13 automatinių testų** (31 assertion):
+Projektas turi **15 automatinių testų** (45 assertions):
 
 ### Pagrindinio modulio testai (5 testai)
 
@@ -292,10 +294,22 @@ Projektas turi **13 automatinių testų** (31 assertion):
 6. **test_cannot_create_presentation_in_other_organizations_conference**
    - Tikrina, kad negalima sukurti pranešimo kitos org. konferencijoje
 
+### Registracijos testai (2 testai)
+
+#### `RegistrationTest.php`
+
+1. **test_user_can_register_with_new_organization**
+   - Tikrina, kad vartotojas gali registruotis įvesdamas naują organizacijos pavadinimą
+   - Sistema automatiškai sukuria naują organizaciją
+
+2. **test_user_can_register_with_existing_organization**
+   - Tikrina, kad vartotojas gali registruotis su egzistuojančios organizacijos pavadinimu
+   - Sistema nesukuria duplikato, o priskiria prie esamos organizacijos
+
 ### Paleidimas
 
 ```bash
-# Visi testai
+# Visi testai (15 testų)
 php artisan test
 
 # Konkretus testas su detaliais
@@ -387,7 +401,7 @@ ConFire/
 ## API Endpoints
 
 ### Autentifikacija
-- `POST /api/register` - Registracija
+- `POST /api/register` - Registracija (priima organization_name kaip tekstą)
 - `POST /api/login` - Prisijungimas
 - `POST /api/logout` - Atsijungimas
 - `GET /api/user` - Gauti prisijungusio vartotojo duomenis
