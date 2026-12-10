@@ -32,13 +32,6 @@
         <p class="auth-link">
           Neturite paskyros? <router-link to="/register">Registruotis</router-link>
         </p>
-        <div class="demo-credentials">
-          <h4>Demo prisijungimo duomenys:</h4>
-          <p><strong>VU Administratorius:</strong> admin@vu.lt / password</p>
-          <p><strong>VU Svečias:</strong> guest@vu.lt / password</p>
-          <p><strong>KTU Administratorius:</strong> admin@ktu.lt / password</p>
-          <p><strong>KTU Svečias:</strong> guest@ktu.lt / password</p>
-        </div>
       </div>
     </div>
   </div>
@@ -61,17 +54,17 @@ export default {
     async handleLogin() {
       this.error = null;
       this.loading = true;
-      
+
       try {
         const response = await this.$axios.post('/login', this.form);
         const { user, token } = response.data;
-        
+
         localStorage.setItem('auth_token', token);
         localStorage.setItem('user', JSON.stringify(user));
         this.$axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
-        
+
         this.$emit('login', user);
-        
+
         if (user.role === 'admin') {
           this.$router.push('/admin');
         } else {
